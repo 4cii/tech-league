@@ -11,11 +11,12 @@ module.exports = async (req, res) => {
   }
 
   const { data, error } = await supabase
-    .from("agent_logs")
-    .select("created_at, tool, summary, requested_approval")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false })
-    .limit(50);
+  .from("agent_logs")
+  .select("id, created_at, tool, summary, requested_approval")
+  .eq("user_id", user.id)
+  .order("created_at", { ascending: false })
+  .order("id", { ascending: false })
+  .limit(50);
 
   if (error) {
     return res.status(500).json({ ok: false, error: { code: "DB_ERROR", message: error.message } });

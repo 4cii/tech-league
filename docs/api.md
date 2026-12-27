@@ -107,11 +107,11 @@ Skor 0-100: `rendah` < 25, `sedang` 25-59, `tinggi` ≥ 60. Lapis berikutnya (ce
 
 ---
 
-## 4. Dashboard: Keluhan karier sejauh ini  🟡 DRAF
+## 4. Dashboard: Keluhan karier sejauh ini  ✅ DRAF
 
 Asumsi: user menulis keluhan/kendala saat mencari kerja, agen mendiagnosis dan menyusun rencana langkah. Rencana yang berdampak menunggu persetujuan user. Bentuk final menunggu konfirmasi tim.
 
-### 🟡 `POST /api/complaints`  (butuh login)
+### ✅ `POST /api/complaints`  (butuh login)
 Request: `{ "text": "Sudah kirim 20 lamaran tapi tidak ada balasan" }`
 
 Response `data`:
@@ -130,10 +130,10 @@ Response `data`:
 }
 ```
 
-### 🟡 `GET /api/complaints`  (butuh login)
+### ✅ `GET /api/complaints`  (butuh login)
 Riwayat keluhan user, terbaru dulu: array berisi objek seperti di atas.
 
-### 🟡 `POST /api/complaints/approve`  (butuh login)
+### ✅ `POST /api/complaints/approve`  (butuh login)
 Request: `{ "complaintId": "c_001", "approvedTaskIds": [2] }` → `{ "complaintId": "c_001", "status": "disetujui" }`
 Langkah yang `requiresApproval: true` hanya dijalankan agen setelah user menyetujui.
 
