@@ -153,10 +153,6 @@ Tampilkan sebagai "Aktivitas agen" supaya terlihat tool apa yang dipanggil dan k
 ### ✅ `GET /api/me`  (butuh login)
 Response `data`: `{ "id": "...", "email": "..." }`. Dipakai untuk mengecek token valid.
 
-### Opsional / cadangan
-- ✅ `POST /api/interview`: wawancara via chat (tidak dipakai di konsep baru, disimpan sebagai cadangan).
-- ✅ `GET /api/roadmap` dan `PATCH /api/roadmap/checklist`: peta persiapan (opsional, tergantung waktu).
-
 ---
 
 ## Catatan tim
@@ -164,3 +160,4 @@ Response `data`: `{ "id": "...", "email": "..." }`. Dipakai untuk mengecek token
 - Mock JSON untuk frontend di `/mock/*.json`.
 - Perubahan kontrak = update file ini + kabari di grup.
 - Detail model, prompt, dan daftar tool agen ada di `docs/agent.md` (tanggung jawab Dayana).
+
