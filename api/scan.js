@@ -1,10 +1,16 @@
 const supabase = require("./_lib/supabase");
 const { getUser } = require("./_lib/auth");
 const { cors } = require("./_lib/http");
-const { ruleScan } = require("../agent/scanner");
+const { extractDomains, fullScan } = require("../agent/domaincheck");
 
 const fail = (res, status, code, message) =>
   res.status(status).json({ ok: false, error: { code, message } });
+
+const SUMMARY = {
+  rule_engine: "Memeriksa ciri penipuan pada teks loker",
+  lookup_company: "Mencocokkan domain dan nama dengan daftar perusahaan terverifikasi",
+  check_domain_age: "Memeriksa umur domain lewat RDAP",
+};
 
 module.exports = async (req, res) => {
   if (cors(req, res)) return;
@@ -15,6 +21,7 @@ module.exports = async (req, res) => {
 
   const { text = "", url = "", jobId = "" } = req.body || {};
   let content = String(text);
+  const link = String(url).trim().slice(0, 500);
 
   if (jobId) {
     const { data: job, error } = await supabase
@@ -27,19 +34,29 @@ module.exports = async (req, res) => {
       .filter(Boolean).join("\n");
   }
 
-  if (!content.trim()) {
-    return fail(res, 400, "BAD_REQUEST",
-      url ? "Pemeriksaan link menyusul. Untuk sekarang tempel teks lokernya." : "Isi text atau jobId");
+  if (!content.trim() && !link) return fail(res, 400, "BAD_REQUEST", "Isi text, url, atau jobId");
+  if (!content.trim() && link && !extractDomains(link).length) {
+    return fail(res, 400, "BAD_REQUEST", "Link tidak dikenali. Contoh: https://contoh.com/loker");
   }
 
-  const result = ruleScan(content.slice(0, 5000));
+  const { data: companies } = await supabase
+    .from("companies").select("name, domain, verified");
 
-  await supabase.from("agent_logs").insert({
+  const result = await fullScan({ text: content, url: link, companies: companies || [] });
+
+  const logs = result.toolsCalled.map((tool) => ({
     user_id: user.id,
-    tool: "rule_engine",
-    summary: `Memindai loker: risiko ${result.level} (skor ${result.riskScore})`,
+    tool,
+    summary: SUMMARY[tool] || tool,
+    requested_approval: false,
+  }));
+  logs.push({
+    user_id: user.id,
+    tool: "scan_job_posting",
+    summary: `Hasil pemindaian: risiko ${result.level} (skor ${result.riskScore})`,
     requested_approval: false,
   });
+  await supabase.from("agent_logs").insert(logs);
 
   res.json({ ok: true, data: result });
 };
