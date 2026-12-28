@@ -111,7 +111,7 @@ Jika `requiresConfirmation: true` (loker berisiko tinggi), tampilkan peringatan 
 ## 3. Dashboard: Scan scam
 
 ### ✅ `POST /api/scan`  (login)
-Isi salah satu: `text` (teks loker yang ditempel) atau `jobId`.
+Isi salah satu atau gabungan: `text` (teks loker yang ditempel), `url` (hanya domainnya yang diperiksa, isi halaman tidak dibaca), atau `jobId`.
 ```json
 { "text": "Admin online gaji 8 juta, tanpa interview. Wajib transfer biaya pendaftaran Rp250.000." }
 ```
@@ -125,7 +125,7 @@ Response `data`:
   "toolsCalled": ["rule_engine"]
 }
 ```
-Skor 0-100: `rendah` < 25, `sedang` 25-59, `tinggi` ≥ 60. Input `url` belum didukung ⬜. Lapis berikutnya (cek domain, analisis AI) menambah isi `reasons` dan `toolsCalled` tanpa mengubah bentuk respons.
+Skor 0-100: `rendah` < 25, `sedang` 25-59, `tinggi` ≥ 60. Lapis 2 (✅) menambah `reasons` berlayer `tool`: `domain_baru`, `link_pendek`, `mengaku_perusahaan_lain`, `domain_terverifikasi` (mengurangi skor). Respons juga memuat `domainChecks`, misalnya `[{ "domain": "kerja-cepat.xyz", "checked": true, "registeredAt": "2026-12-10T00:00:00Z", "ageDays": 18 }]` (`checked: false` + `note` jika umur domain tidak bisa diperiksa, dan itu tidak mempengaruhi skor). `toolsCalled` bisa memuat `rule_engine`, `lookup_company`, `check_domain_age`. Lapis 3 (analisis AI) menyusul ⬜.
 
 ---
 
