@@ -5,6 +5,9 @@ const { analyzeWithAI } = require("./aiscan");
 const levelOf = (s) => (s >= 60 ? "tinggi" : s >= 25 ? "sedang" : "rendah");
 const GENERIC_ADVICE = ["Tidak ada ciri umum", "Jangan lanjutkan lamaran"];
 const AI_BOOST = { tinggi: 20, sedang: 10, rendah: 0 };
+// Jika AI yakin (confidence tinggi) teks ini mencurigakan, level minimal "sedang".
+// Lantai ini hanya menaikkan skor, tidak pernah menurunkannya.
+const AI_FLOOR = 25;
 
 async function fullScan({ text, url, companies }) {
   const content = String(text || "").trim();
@@ -26,6 +29,7 @@ async function fullScan({ text, url, companies }) {
   const reasons = [...base.reasons, ...d2.reasons];
   const toolsCalled = [...base.toolsCalled, ...d2.toolsCalled];
   let aiAnalysis = { used: false, note: "Tidak ada teks untuk dianalisis" };
+  let aiSuspiciousSure = false;
 
   if (ai) {
     if (ai.ok) {
@@ -33,6 +37,7 @@ async function fullScan({ text, url, companies }) {
       if (ai.suspicious) {
         extra += AI_BOOST[ai.confidence] || 0;
         for (const f of ai.flags) reasons.push({ layer: "llm", flag: f.flag, detail: f.detail });
+        aiSuspiciousSure = ai.confidence === "tinggi";
       }
       aiAnalysis = {
         used: true,
@@ -45,7 +50,12 @@ async function fullScan({ text, url, companies }) {
     }
   }
 
-  const riskScore = Math.max(0, Math.min(100, base.riskScore + extra));
+  let riskScore = Math.max(0, Math.min(100, base.riskScore + extra));
+  let flooredByAI = false;
+  if (aiSuspiciousSure && riskScore < AI_FLOOR) {
+    riskScore = AI_FLOOR;
+    flooredByAI = true;
+  }
   const level = levelOf(riskScore);
 
   const advice = new Set(
@@ -55,6 +65,9 @@ async function fullScan({ text, url, companies }) {
     advice.add("Jangan lanjutkan lamaran sebelum kamu memverifikasi perusahaan lewat situs atau kanal resminya.");
   } else if (level === "rendah") {
     advice.add("Tidak ada ciri umum penipuan yang terdeteksi, tapi tetap verifikasi perusahaan sebelum menyerahkan data pribadi.");
+  }
+  if (flooredByAI) {
+    advice.add("Analisis AI menilai teks ini mencurigakan. Verifikasi perusahaan lewat kanal resminya sebelum melanjutkan.");
   }
   if (!content) advice.add("Isi halaman tidak dibaca. Tempel teks lokernya untuk pemindaian isi.");
 
