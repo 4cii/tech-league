@@ -8,6 +8,26 @@ const hit = (...patterns) => (t) => {
   return null;
 };
 
+// Seperti hit(), tapi mengabaikan kecocokan yang didahului kata negasi
+// dalam kalimat yang sama ("tidak pernah meminta biaya ...", "jangan transfer ...").
+const NEGASI = /(tidak\s+pernah|tidak\s+akan|tidak\s+(meminta|memungut|dipungut|memerlukan|butuh)|tak\s+pernah|jangan|bukan|waspada\s+terhadap)/;
+const hitUnlessNegated = (...patterns) => (t) => {
+  for (const p of patterns) {
+    const re = new RegExp(p.source, "g");
+    let m;
+    while ((m = re.exec(t))) {
+      const sentenceStart = Math.max(
+        t.lastIndexOf(".", m.index),
+        t.lastIndexOf("!", m.index),
+        t.lastIndexOf("?", m.index)
+      );
+      const from = Math.max(sentenceStart + 1, m.index - 80);
+      if (!NEGASI.test(t.slice(from, m.index))) return m[0];
+    }
+  }
+  return null;
+};
+
 // Cari nominal terbesar per bulan (Rp..., "8 juta", "/hari" dikali 26)
 function maxMonthly(t) {
   let max = 0;
@@ -34,7 +54,7 @@ const RULES = [
     flag: "minta_biaya", weight: 40,
     detail: "Meminta pelamar membayar sesuatu (biaya, deposit, atau transfer)",
     advice: "Perusahaan resmi tidak memungut biaya dari pelamar. Jangan transfer uang apa pun.",
-    test: hit(
+    test: hitUnlessNegated(
       /biaya\s+(pendaftaran|administrasi|registrasi|seragam|training|pelatihan|aktivasi|visa|id card)/,
       /uang\s+(pendaftaran|seragam|jaminan|administrasi|muka)/,
       /\bwajib\s+(transfer|bayar|membayar|membeli|setor)/,
@@ -47,7 +67,7 @@ const RULES = [
     flag: "minta_otp_pin", weight: 50,
     detail: "Meminta kode OTP, PIN, atau password",
     advice: "Kode OTP, PIN, dan password tidak pernah dibutuhkan untuk melamar kerja. Jangan berikan.",
-    test: hit(/\botp\b/, /kode\s+(otp|verifikasi)/, /\bpin\s+(atm|akun|anda)/, /\b(password|kata sandi)\b/),
+    test: hitUnlessNegated(/\botp\b/, /kode\s+(otp|verifikasi)/, /\bpin\s+(atm|akun|anda)/, /\b(password|kata sandi)\b/),
   },
   {
     flag: "minta_data_pribadi", weight: 25,
@@ -73,6 +93,16 @@ const RULES = [
       const max = maxMonthly(t);
       if (max >= 8000000 && FRESH_CONTEXT.test(t)) return `±${(max / 1000000).toFixed(1)} juta/bulan`;
       return null;
+    },
+  },
+  {
+    flag: "penghasilan_instan", weight: 30,
+    detail: "Penghasilan mingguan/harian besar dengan jam kerja sangat singkat",
+    advice: "Penghasilan besar dengan kerja hanya beberapa jam sehari hampir selalu jebakan.",
+    test: (t) => {
+      const income = t.match(/(rp\.?\s*\d[\d.,]*|\d+(?:[.,]\d+)?\s*(?:juta|jt))\s*(?:\/|per\s*)\s*(minggu|pekan|hari)/);
+      const short = t.match(/(cukup\s+)?\d+\s*jam\s+(sehari|per\s*hari|\/\s*hari)|hanya\s+\d+\s*jam|kerja\s+(santai|dari\s+hp)/);
+      return income && short ? `${income[0]} + ${short[0]}` : null;
     },
   },
   {

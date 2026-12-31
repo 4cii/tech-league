@@ -39,25 +39,58 @@ function extractDomains(text) {
 }
 
 // Hanya mengirim NAMA DOMAIN ke layanan RDAP publik. Halaman milik user tidak pernah kita buka.
-async function checkDomainAge(domain) {
+// Server registry dicoba lebih dulu (lebih jarang memblokir), lalu rdap.org sebagai cadangan.
+const RDAP_REGISTRY = {
+  com: "https://rdap.verisign.com/com/v1/domain/",
+  net: "https://rdap.verisign.com/net/v1/domain/",
+  org: "https://rdap.publicinterestregistry.org/rdap/domain/",
+  xyz: "https://rdap.centralnic.com/xyz/domain/",
+  id: "https://rdap.pandi.id/rdap/domain/",
+};
+const RDAP_UA = "JalurKerja-Scanner/1.0 (+https://tech-league.vercel.app)";
+const RDAP_TIMEOUT_MS = 2000; // dua percobaan maksimal ±4 detik, aman untuk batas fungsi Vercel Hobby
+
+async function rdapGet(url) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 3500);
+  const timer = setTimeout(() => ctrl.abort(), RDAP_TIMEOUT_MS);
   try {
-    const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, {
-      headers: { accept: "application/rdap+json" },
+    return await fetch(url, {
+      headers: { accept: "application/rdap+json", "user-agent": RDAP_UA },
       signal: ctrl.signal,
     });
-    if (!r.ok) return { domain, checked: false, note: `RDAP tidak tersedia (status ${r.status})` };
-    const data = await r.json();
-    const ev = (data.events || []).find((e) => e.eventAction === "registration");
-    if (!ev || !ev.eventDate) return { domain, checked: false, note: "Tanggal pendaftaran tidak tersedia" };
-    const ageDays = Math.floor((Date.now() - new Date(ev.eventDate).getTime()) / 86400000);
-    return { domain, checked: true, registeredAt: ev.eventDate, ageDays };
-  } catch (e) {
-    return { domain, checked: false, note: "Pemeriksaan domain gagal atau melebihi batas waktu" };
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function checkDomainAge(domain) {
+  const tld = domain.split(".").pop();
+  const name = encodeURIComponent(domain);
+  const urls = [];
+  if (RDAP_REGISTRY[tld]) urls.push({ url: RDAP_REGISTRY[tld] + name, registry: true });
+  urls.push({ url: `https://rdap.org/domain/${name}`, registry: false });
+
+  let lastNote = "Pemeriksaan domain gagal atau melebihi batas waktu";
+  for (const u of urls) {
+    try {
+      const r = await rdapGet(u.url);
+      if (r.status === 404 && u.registry) {
+        return { domain, checked: false, note: "Domain tidak ditemukan di registry (404)" };
+      }
+      if (!r.ok) {
+        lastNote = `RDAP tidak tersedia (status ${r.status})`;
+        continue;
+      }
+      const data = await r.json();
+      const ev = (data.events || []).find((e) => e.eventAction === "registration");
+      if (!ev || !ev.eventDate) return { domain, checked: false, note: "Tanggal pendaftaran tidak tersedia" };
+      const ageDays = Math.floor((Date.now() - new Date(ev.eventDate).getTime()) / 86400000);
+      return { domain, checked: true, registeredAt: ev.eventDate, ageDays };
+    } catch (e) {
+      lastNote = "Pemeriksaan domain gagal atau melebihi batas waktu";
+    }
+  }
+  return { domain, checked: false, note: lastNote };
 }
 
 async function analyzeDomains({ text, url, companies }) {
@@ -182,4 +215,4 @@ async function fullScan({ text, url, companies }) {
   };
 }
 
-module.exports = { extractDomains, analyzeDomains, fullScan };
+module.exports = { extractDomains, analyzeDomains, fullScan, checkDomainAge };
