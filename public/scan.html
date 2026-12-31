@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Scam</title>
+    <!-- logo -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- css -->
+     <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/scan.css">
+    <!-- remix icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- sidebar -->
+    <div id="sidebar-container"></div>
+
+    <main>
+        <h1>Scan Scam</h1>
+        <p class="sub">Cek dulu sebelum kirim data dan berkas.</p>
+
+        <section class="hero">
+            <div>
+                <h2>Loker ini beneran atau jebakan?</h2>
+                <p>Tempel link atau isi pesannya, kami bantu cek tanda-tanda penipuan.</p>
+            </div>
+            <form id="form-scan">
+                <input type="text" placeholder="Tempel link lowongan kerja yang ingin diperiksa..." aria-label="Link lowongan">
+                <button type="submit">Scan sekarang</button>
+            </form>
+        </section>
+
+        <div class="tengah">
+            <section class="box">
+                <h2>Contoh hasil scan</h2>
+                <div class="risiko"><strong>Risiko tinggi</strong><span>Jangan transfer uang atau kirim KTP dulu</span></div>
+                <div class="item ">
+                    <div><h3>Ada biaya tambahan</h3><p>lorem ipsum dolor sit amet lorem ipsum dolor sit amet</p></div>
+                    <span class="bahaya">Bahaya</span>
+                </div>
+                <div class="item ">
+                    <div><h3>Email pakai domain gratisan</h3><p>lorem ipsum dolor sit amet lorem ipsum dolor sit amet</p></div>
+                    <span class="waspada">Waspada</span>
+                </div>
+                <div class="item ">
+                    <div><h3>Nama perusahaan dicantumkan</h3><p>lorem ipsum dolor sit amet lorem ipsum dolor sit amet</p></div>
+                    <span class="cek">Perlu dicek</span>
+                </div>
+            </section>
+            <section class="box">
+                <h2>Riwayat scan</h2>
+                <div class="item riwayat">
+                    <div><h3>Ada biaya tambahan</h3><p>Dicek hari ini</p></div>
+                    <span class="bahaya">Bahaya</span>
+                </div>
+                <div class="item riwayat">
+                    <div><h3>Email pakai domain gratisan</h3><p>Dicek hari ini</p></div>
+                    <span class="waspada">Waspada</span>
+                </div>
+                <div class="item riwayat">
+                    <div><h3>Nama perusahaan dicantumkan</h3><p>Dicek hari ini</p></div>
+                    <span class="cek">Cukup aman</span>
+                </div>
+            </section>
+        </div>
+
+        <h2>Tanda yang perlu dicurigai</h2>
+        <div class="tanda">
+            <article class="box"><h3>Diminta bayar</h3><p>lorem ipsum dolor sit amet lorem ipsum dolor sit amet</p></article>
+            <article class="box"><h3>Diminta bayar</h3><p>lorem ipsum dolor sit amet lorem ipsum dolor sit amet</p></article>
+            <article class="box"><h3>Diminta bayar</h3><p>lorem ipsum dolor sit amet lorem ipsum dolor sit amet</p></article>
+        </div>
+    </main>
+
+    <!-- modal hasil scan -->
+    <dialog id="modal-hasil" aria-labelledby="judul-hasil">
+        <button type="button" class="tutup"><i class="ri-arrow-left-line"></i> Kembali ke Scan Scam</button>
+
+        <div class="kartu">
+            <p class="sumber">Admin gudang, PT Contoh Empat (contoh)</p>
+            <span class="lencana">Risiko tinggi</span>
+            <h2 id="judul-hasil">Tahan dulu, jangan transfer</h2>
+            <p>Ada 3 ciri yang sering muncul di lowongan palsu.</p>
+            <ul>
+                <li class="merah"><strong>Ada biaya pendaftaran</strong><small>Diminta transfer sebelum interview.</small></li>
+                <li><strong>Email domain gratisan</strong><small>Bukan domain milik perusahaan.</small></li>
+                <li><strong>Didesak cepat membalas</strong><small>Batas waktunya sangat mepet.</small></li>
+            </ul>
+        </div>
+
+        <div class="saran">
+            <h3>Sebaiknya kamu</h3>
+            <p>Cek lowongan ini di situs resmi perusahaan, simpan bukti chat, lalu blokir pengirimnya.</p>
+        </div>
+
+        <div class="aksi">
+            <button type="button" class="utama" id="scan-lain">Scan lowongan lain</button>
+            <button type="button">Simpan ke keluhan</button>
+        </div>
+    </dialog>
+    <script src="js/sidebar.js"></script>
+    <script src="js/scan.js"></script>
+</body>
+</html>

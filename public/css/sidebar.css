@@ -1,0 +1,74 @@
+
+/* sidebar */
+aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 16px;
+    background: #fff;
+    border-right: 1px solid var(--garis);
+}
+
+.logo {
+    height: 36px;
+    align-self: flex-start;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.navbar a {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.navbar a.active {
+    background: var(--biru);
+    color: #fff;
+}
+
+.profil-box,
+.tips {
+    padding: 14px;
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.profil-box a {
+    display: block;
+    margin-top: 8px;
+    color: var(--biru);
+    font-weight: 700;
+}
+
+.tips {
+    background: var(--krem);
+    border: none;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.user b {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: var(--kuning);
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <!-- logo -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- css -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <!-- remix icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+        integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <a href="index.html" class="logo">Karier<span>Lens</span></a>
+
+    <main class="card" id="bagian-akun">
+        <h1 id="judul">Buat akun dulu, yuk</h1>
+        <p id="sub">Habis ini ada tes singkat, 6 pertanyaan.</p>
+
+        <form id="form-akun">
+            <label id="label-nama">Nama
+                <input type="text" id="nama" placeholder="Nama kamu" autocomplete="name" required>
+            </label>
+            <label>Email
+                <input type="email" id="email" placeholder="nama@email.com" autocomplete="email" required>
+            </label>
+            <label>Password
+                <input type="password" id="password" placeholder="Minimal 8 karakter" autocomplete="new-password"
+                    minlength="8" required>
+            </label>
+            <button type="submit" class="btn" id="tombol">Daftar dan mulai tes</button>
+        </form>
+
+        <p class="ganti"><span id="tanya">Sudah punya akun?</span> <button type="button" id="ganti">Masuk</button></p>
+        <p id="pesan"></p>
+    </main>
+
+    <main class="card lebar" id="bagian-tes" hidden>
+        <h1>Kenalan dulu, yuk</h1>
+        <p>Jawab pakai bahasamu sendiri. Cuma butuh sekitar 2 menit.</p>
+
+        <form id="form-tes">
+            <div class="soal">
+                <small>1. Status</small>
+                <label for="status">Kamu sekarang lagi di tahap apa?</label>
+                <textarea id="status" name="status" rows="2" placeholder="Contoh: SMK mau magang, mahasiswa, baru lulus"
+                    required></textarea>
+            </div>
+            <div class="soal">
+                <small>2. Minat</small>
+                <label for="minat">Bidang atau kegiatan apa yang kamu suka?</label>
+                <textarea id="minat" name="minat" rows="2" placeholder="Contoh: desain, coding, jualan"
+                    required></textarea>
+            </div>
+            <div class="soal">
+                <small>3. Tujuan</small>
+                <label for="tujuan">Lagi cari yang seperti apa?</label>
+                <textarea id="tujuan" name="tujuan" rows="2" placeholder="Contoh: magang, full-time, part-time"
+                    required></textarea>
+            </div>
+            <div class="soal">
+                <small>4. Lokasi</small>
+                <label for="lokasi">Mau kerja di mana?</label>
+                <textarea id="lokasi" name="lokasi" rows="2" placeholder="Contoh: Kudus, Semarang, remote"
+                    required></textarea>
+            </div>
+            <div class="soal">
+                <small>5. Ekspektasi gaji</small>
+                <label for="gaji">Harapan uang saku atau gajimu?</label>
+                <textarea id="gaji" name="gaji" rows="2" placeholder="Contoh: Rp2 juta per bulan" required></textarea>
+            </div>
+            <div class="soal">
+                <small>6. Kesiapan CV dan portofolio</small>
+                <label for="kesiapan">Sudah siap melamar?</label>
+                <textarea id="kesiapan" name="kesiapan" rows="2" placeholder="Contoh: punya CV, belum ada portofolio"
+                    required></textarea>
+            </div>
+            <button type="submit" class="btn">Lihat hasilku →</button>
+            <p id="pesan-tes"></p>
+        </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

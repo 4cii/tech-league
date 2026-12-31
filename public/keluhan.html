@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keluhan Karier</title>
+    <!-- logo -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- css -->
+     <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/keluhan.css">
+    <!-- remix icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- sidebar -->
+    <div id="sidebar-container"></div>
+
+    <main>
+        <section class="riwayat" aria-label="Riwayat keluhan">
+            <button type="button" class="baru">+ Keluhan baru</button>
+            <a href="#" class="active"><strong>Bingung soal ekspektasi gaji</strong><small>Hari ini</small></a>
+            <a href="#"><strong>Diminta bayar biaya seleksi</strong><small>2 hari lalu</small></a>
+            <a href="#"><strong>CV belum ada kabar</strong><small>Minggu lalu</small></a>
+        </section>
+
+        <section class="obrolan">
+            <h1>Bingung soal ekspektasi gaji</h1>
+            <p class="sub">Dijawab oleh AI KarierLens</p>
+
+            <div class="pesan">
+                <p class="saya">Aku fresh graduate, bingung jawab kalau ditanya mau gaji berapa.</p>
+
+                <div class="ai">
+                    <strong>AI KarierLens</strong>
+                    <p>Wajar bingung. Siapkan kisaran, bukan satu angka:</p>
+                    <ol>
+                        <li>Cek gaji posisi serupa di kotamu.</li>
+                        <li>Tentukan batas bawah yang masih cukup buatmu.</li>
+                        <li>Sebutkan kisaran, lalu bilang masih bisa didiskusikan.</li>
+                    </ol>
+                    <p>Contoh: “Harapan saya di kisaran Rp… sampai Rp…, menyesuaikan tanggung jawabnya.”</p>
+                </div>
+
+                <div class="saran">
+                    <button type="button">Latihan jawab interview</button>
+                    <button type="button">Lihat loker sesuai gaji</button>
+                    <button type="button">Jawaban ini membantu</button>
+                </div>
+            </div>
+
+            <form>
+                <input type="text" placeholder="Tanya lebih lanjut..." aria-label="Pesan">
+                <button type="button">Kirim</button>
+            </form>
+            <small class="catatan">Jawaban AI bisa keliru. Cek lagi untuk keputusan penting.</small>
+        </section>
+    </main>
+    <script src="js/sidebar.js"></script>
+    <script src="js/keluhan.js"></script>
+</body>
+</html>

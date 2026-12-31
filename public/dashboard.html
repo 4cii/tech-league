@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- logo -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- css -->
+     <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- remix icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+</head>
+
+<body>
+    <!-- sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- main -->
+    <main>
+        <header>
+            <div>
+                <h1>Halo, ...! Siap cari loker hari ini?</h1>
+                <p>Cari kerja aman, cek lowongan mencurigakan, dan ceritakan kendalamu.</p>
+            </div>
+            <button class="btn">Lengkapi profil</button>
+        </header>
+
+        <section class="hasil">
+            <div>
+                <small>Hasil analisa</small>
+                <h2>Kamu cocok jadi <span>...</span></h2>
+                <p>Hasil ini berdasarkan jawaban tes minat bakatmu.</p>
+                <a href="#">Ulangi tes</a>
+            </div>
+            <ul>
+                <li class="active">... <span>Paling cocok</span></li>
+                <li>... <span>Cocok</span></li>
+                <li>... <span>Boleh dicoba</span></li>
+            </ul>
+        </section>
+
+        <section class="scan" id="scan">
+            <div>
+                <h2>Loker ini beneran atau scam?</h2>
+                <p>Tempel link atau isi pesannya, kami bantu cek tanda-tanda penipuan.</p>
+            </div>
+            <div class="scan-input">
+                <input type="text" placeholder="Tempel link lowongan di sini..." aria-label="Link lowongan">
+                <button class="btn btn-kuning">Scan sekarang</button>
+            </div>
+        </section>
+
+        <div class="bawah">
+            <section class="box" id="lowongan">
+                <div class="judul">
+                    <h3>Lowongan kerja buat kamu</h3>
+                    <a href="#">Lihat semua <i class="ri-arrow-right-line"></i></a>
+                </div>
+                <div class="filter">
+                    <button class="active" data-filter="Semua">Semua</button>
+                    <button data-filter="Magang">Magang</button>
+                    <button data-filter="Fresh graduate">Fresh graduate</button>
+                    <button data-filter="Remote">Remote</button>
+                </div>
+                <div class="grid" id="daftar-loker"></div>
+            </section>
+
+            <section class="box keluhan" id="keluhan">
+                <h3>Temukan solusi kendala kariermu.</h3>
+                <p class="bubble miring-kiri">Bingung jawab soal ekspektasi gaji</p>
+                <p class="bubble miring-kanan">Diminta bayar biaya seleksi di awal</p>
+                <button class="btn">Tulis sekarang</button>
+            </section>
+        </div>
+    </main>
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
