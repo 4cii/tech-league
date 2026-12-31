@@ -113,6 +113,10 @@ async function muat() {
   if (!json.ok) return (grid.textContent = json.error.message);
   semua = json.data;
   tampil();
+  const top = semua.find((j) => j.riskLevel !== "tinggi" && j.matchScore !== null);
+  document.querySelector(".sub").textContent = top
+    ? "Dipilih sesuai hasil tesmu: " + top.title
+    : "Isi tes dulu biar lokernya sesuai minatmu.";
 }
 
 muat();

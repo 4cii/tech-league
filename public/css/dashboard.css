@@ -250,24 +250,104 @@ header p {
     border: none;
 }
 
+.keluhan {
+    background: #ffeddb;
+}
+
+.tumpukan {
+    margin: 36px 0 24px;
+}
+
 .bubble {
-    padding: 12px;
-    border-radius: 8px;
+    width: 88%;
+    padding: 14px 14px 22px;
+    border-radius: 6px;
     background: #fff;
-    font-weight: 700;
-    box-shadow: 0 8px 20px rgba(20, 33, 61, .1);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+}
+
+.bubble strong {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+}
+
+.bubble div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #7d7d7d;
+}
+
+.bubble em {
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.saran {
+    background: #d4e8fc;
+    color: #14213d;
+}
+
+.waspada {
+    background: #ff4520;
+    color: #fff;
 }
 
 .miring-kiri {
-    transform: rotate(-4deg);
+    transform: rotate(-3deg);
 }
 
 .miring-kanan {
+    position: relative;
+    margin: -12px 0 0 auto;
+    padding-bottom: 14px;
     transform: rotate(3deg);
 }
 
 .keluhan .btn {
     margin-top: auto;
+}
+
+header .btn {
+    display: none;
+}
+/* card loker paling cocok */
+.grid {
+    grid-template-columns: 1.6fr 1fr;
+}
+
+.grid .card:first-child {
+    border-color: #0066c0;
+}
+
+.grid .card:first-child::after {
+    content: "Paling cocok buat kamu";
+    position: absolute;
+    top: 14px;
+    right: 10px;
+    padding: 4px 8px;
+    background: #ffb100;
+    color: #000;
+    font-size: 11px;
+    font-weight: 600;
+    transform: rotate(5deg);
+}
+
+.grid .card:first-child .company {
+    margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* responsive */
@@ -360,4 +440,27 @@ header p {
 
 .label-simulasi {
     color: #8b909c;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+.hasil {
+    background: linear-gradient(90deg, #fff1e2 0%, #ffe0ae 60%, #ffb400 100%);
+}
+
+.hasil h2 {
+    font-size: 22px;
+}
+
+.scan {
+    background: #2d7ec8;
 }

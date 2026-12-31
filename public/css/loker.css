@@ -151,6 +151,10 @@ h1 span {
     border: 1px solid var(--biru);
 }
 
+.card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+
 .company {
     display: flex;
     align-items: center;
@@ -175,9 +179,6 @@ h1 span {
     font-size: 15px;
 }
 
-.card:hover h3 {
-    text-decoration: underline 3px var(--biru);
-}
 
 .utama .company b {
     width: 52px;
@@ -222,6 +223,12 @@ h1 span {
 .bawah a {
     margin-left: auto;
     color: var(--biru);
+}
+
+.bawah a:after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 .utama .bawah small {

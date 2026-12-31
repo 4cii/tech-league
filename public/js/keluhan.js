@@ -28,17 +28,19 @@
     return json.data;
   }
 
-  function buka(k) {
-    $(".obrolan h1").textContent = k ? k.text.slice(0, 40) : "Ada kendala apa?";
-    pesan.replaceChildren();
-    riwayat.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.id === String(k?.id)));
-    if (!k) return;
-
+    function gelembung(k) {
     const jawab = el("div", "", "ai");
     const rencana = el("ol");
     rencana.append(...k.plan.map((p) => el("li", p.task)));
     jawab.append(el("strong", "Asisten KarierLens"), el("p", k.diagnosis), rencana);
-    pesan.append(el("p", k.text, "saya"), jawab);
+    return jawab;
+  }
+
+  function buka(k) {
+    $(".obrolan h1").textContent = k ? k.text.slice(0, 40) : "Ada kendala apa?";
+    pesan.replaceChildren();
+    riwayat.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.id === String(k?.id)));
+    if (k) pesan.append(el("p", k.text, "saya"), gelembung(k));
   }
 
   function isiRiwayat() {
@@ -53,25 +55,34 @@
     });
   }
 
-  async function proses(e) {
+    async function proses(e) {
     e.preventDefault();
+    if (kirim.disabled) return;
     const text = input.value.trim();
     if (text.length < 10) return alert("Ceritakan minimal 10 karakter, ya.");
+
+    if (!pesan.querySelector(".saya")) $(".obrolan h1").textContent = text.slice(0, 40);
+    const saya = el("p", text, "saya");
+    const tunggu = el("div", "Sedang mengetik...", "ai");
+    pesan.append(saya, tunggu);
+    pesan.scrollTop = pesan.scrollHeight;
+    input.value = "";
     kirim.disabled = true;
-    kirim.textContent = "Mengirim...";
+
     try {
       const baru = await api({ text });
       data.unshift(baru);
       isiRiwayat();
-      buka(baru);
-      input.value = "";
+      tunggu.replaceWith(gelembung(baru));
+      saya.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (err) {
+      saya.remove();
+      tunggu.remove();
+      input.value = text;
       alert(err.message);
     }
     kirim.disabled = false;
-    kirim.textContent = "Kirim";
   }
-
   async function muat() {
     if (!token) return (location.href = "auth.html");
     riwayat.querySelectorAll("a").forEach((a) => a.remove());

@@ -105,48 +105,55 @@ textarea {
     cursor: pointer;
 }
 
-/* halaman tes */
 .lebar {
-    max-width: 920px;
-    text-align: center;
+    max-width: 560px;
 }
 
 .lebar form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    text-align: left;
+    display: flex;
+    flex-direction: column;
 }
 
-.soal {
-    padding: 16px;
-    background: #f7f9fd;
-    border-radius: 10px;
+.soal h3 {
+    margin: 4px 0 14px;
+    font-size: 18px;
 }
 
-.soal small {
-    display: block;
-    font-weight: 700;
-    color: #0066c0;
+.soal .pilihan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 13px 16px;
+    background: #fff;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.soal label {
-    display: block;
-    margin: 4px 0 10px;
-    font-size: 15px;
+.soal .pilihan input {
+    width: auto;
+    margin: 0;
 }
 
-.lebar .btn {
-    grid-column: 1 / -1;
-    justify-self: center;
+.pilihan:has(input:checked) {
+    border-color: #0066c0;
+    background: #eef6ff;
 }
 
-@media (max-width: 700px) {
-    .card {
-        padding: 24px;
-    }
+.navigasi {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
 
-    .lebar form {
-        grid-template-columns: 1fr;
-    }
+.btn-kembali {
+    color: #14213d;
+    background: #eef0f5;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }

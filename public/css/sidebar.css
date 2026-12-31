@@ -1,74 +1,130 @@
+body {
+    display: grid;
+    grid-template-columns: 238px minmax(0, 1fr);
+    min-height: 100vh;
+    margin: 0;
+}
 
-/* sidebar */
+#sidebar-container {
+    background: #fff;
+    border-right: 1px solid #e6e9ef;
+}
+
 aside {
     position: sticky;
     top: 0;
     height: 100vh;
     overflow-y: auto;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 20px 16px;
-    background: #fff;
-    border-right: 1px solid var(--garis);
+    gap: 18px;
+    padding: 24px 18px;
+    font-size: 12px;
 }
 
-.logo {
-    height: 36px;
-    align-self: flex-start;
+aside * {
+    box-sizing: border-box;
+    margin: 0;
 }
 
-.navbar {
+aside a {
+    text-decoration: none;
+    color: inherit;
+}
+
+aside .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0066c0;
+}
+
+aside .brand img {
+    width: 36px;
+    margin-bottom: 1rem;
+}
+
+aside .brand b {
+    color: #ffb400;
+}
+
+aside .navbar {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.navbar a {
+aside .navbar a {
     display: flex;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 6px;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    font-size: 13px;
     font-weight: 500;
 }
 
-.navbar a.active {
-    background: var(--biru);
+aside .navbar i {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+aside .navbar a.active {
+    background: #0066c0;
     color: #fff;
+    border-radius: 6px;
 }
 
-.profil-box,
-.tips {
+aside .profil-box {
     padding: 14px;
-    border: 1px solid var(--garis);
-    border-radius: 10px;
-    font-size: 12px;
+    border: 1px solid #e6e9ef;
 }
 
-.profil-box a {
+aside .profil-box a {
     display: block;
     margin-top: 8px;
-    color: var(--biru);
+    color: #0066c0;
     font-weight: 700;
+    text-decoration: underline;
 }
 
-.tips {
-    background: var(--krem);
-    border: none;
+aside .tips {
+    margin-top: auto;
+    padding: 14px;
+    background: #ffedd8;
 }
 
-.user {
+aside .user {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: auto;
 }
 
-.user b {
+aside .user b {
     display: grid;
     place-items: center;
+    flex-shrink: 0;
     width: 34px;
     height: 34px;
-    border-radius: 6px;
-    background: var(--kuning);
+    background: #ffb400;
+    border-radius: 4px;
+}
+
+@media (max-width: 700px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        position: static;
+        height: auto;
+    }
+
+    aside .profil-box,
+    aside .tips {
+        display: none;
+    }
 }
