@@ -27,6 +27,7 @@ function summarize(job, profile) {
       company: job.company,
       location: job.location,
       salary: job.salary,
+      isSimulated: Boolean(job.is_simulated_scam),
       matchScore: match ? match.score : null,
       matchReasons: match ? match.reasons : [],
       riskLevel: risk.level,

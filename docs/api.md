@@ -111,7 +111,7 @@ Jika `requiresConfirmation: true` (loker berisiko tinggi), tampilkan peringatan 
 ## 3. Dashboard: Scan scam
 
 ### ✅ `POST /api/scan`  (login)
-Isi salah satu atau gabungan: `text` (teks loker yang ditempel), `url` (hanya domainnya yang diperiksa, isi halaman tidak dibaca), atau `jobId`.
+Isi salah satu atau gabungan: `text` (teks loker yang ditempel), `url` (halaman dibaca otomatis jika bisa, jika tidak hanya domainnya yang diperiksa), atau `jobId`.
 ```json
 { "text": "Admin online gaji 8 juta, tanpa interview. Wajib transfer biaya pendaftaran Rp250.000." }
 ```
@@ -125,7 +125,7 @@ Response `data`:
   "toolsCalled": ["rule_engine"]
 }
 ```
-Skor 0-100: `rendah` < 25, `sedang` 25-59, `tinggi` ≥ 60. Lapis 2 (✅) menambah `reasons` berlayer `tool`: `domain_baru`, `link_pendek`, `mengaku_perusahaan_lain`, `domain_terverifikasi` (mengurangi skor). Respons juga memuat `domainChecks`, misalnya `[{ "domain": "kerja-cepat.xyz", "checked": true, "registeredAt": "2026-12-10T00:00:00Z", "ageDays": 18 }]` (`checked: false` + `note` jika umur domain tidak bisa diperiksa, dan itu tidak mempengaruhi skor). `toolsCalled` bisa memuat `rule_engine`, `lookup_company`, `check_domain_age`. Lapis 3 (analisis AI) menyusul ⬜.
+Skor 0-100: `rendah` < 25, `sedang` 25-59, `tinggi` ≥ 60. Lapis 2 (✅) menambah `reasons` berlayer `tool`: `domain_baru`, `link_pendek`, `mengaku_perusahaan_lain`, `domain_terverifikasi` (mengurangi skor). Respons juga memuat `domainChecks`, misalnya `[{ "domain": "kerja-cepat.xyz", "checked": true, "registeredAt": "2026-12-10T00:00:00Z", "ageDays": 18 }]` (`checked: false` + `note` jika umur domain tidak bisa diperiksa, dan itu tidak mempengaruhi skor). `toolsCalled` bisa memuat `rule_engine`, `lookup_company`, `check_domain_age`. Lapis 3 (✅, aktif jika `GEMINI_API_KEY` terisi) menambah `aiAnalysis`: `{ "used": true, "suspicious": true, "confidence": "tinggi", "explanation": "penjelasan singkat" }` atau `{ "used": false, "note": "alasan" }`, serta `reasons` berlayer `llm`. AI hanya boleh **menaikkan** skor (maks +20), tidak pernah menurunkannya, dan `toolsCalled` memuat `ai_analysis` saat dipakai. Jika memakai `url`, respons memuat `pageRead`: `{ "ok": true }` atau `{ "ok": false, "note": "alasan halaman tidak bisa dibaca" }`. Banyak situs (LinkedIn, Instagram, Facebook) memblokir pembacaan otomatis, jadi sediakan juga kolom untuk menempel teks.
 
 ---
 
