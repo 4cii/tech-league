@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowongan Kerja</title>
+    <!-- logo -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- css -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/loker.css">
+    <!-- remix icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <!-- sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- main -->
+    <main>
+        <h1>0 loker cocok buat <span>kamu</span></h1>
+        <p class="sub">Dipilih sesuai hasil tesmu:-</p>
+
+        <form class="cari">
+            <input type="search" placeholder="Cari lokasi posisi atau perusahaan" aria-label="Cari">
+            <select aria-label="Lokasi">
+                <option>Semua lokasi</option>
+                <option>Kudus</option>
+                <option>Semarang</option>
+                <option>Jepara</option>
+                <option>Remote</option>
+            </select>
+            <button type="button">Cari</button>
+        </form>
+
+        <div class="filter">
+            <button class="active">Semua</button>
+            <button>Magang</button>
+            <button>Fresh graduate</button>
+            <button>Remote</button>
+            <small>Menampilkan 1-11 dari 30</small>
+        </div>
+
+        <div class="grid">Memuat loker...</div>
+
+        <div class="halaman">
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>Berikutnya →</button>
+        </div>
+    </main>
+    
+    <script src="js/loker.js"></script>
+    <script src="js/sidebar.js"></script>
+</body>
+
+</html>

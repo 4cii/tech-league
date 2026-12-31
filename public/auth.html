@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <!-- logo -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- css -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <!-- remix icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+        integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <a href="index.html" class="logo">Karier<span>Lens</span></a>
+
+    <main class="card" id="bagian-akun">
+        <h1 id="judul">Buat akun dulu, yuk</h1>
+        <p id="sub">Habis ini ada tes singkat, 6 pertanyaan.</p>
+
+        <form id="form-akun">
+            <label id="label-nama">Nama
+                <input type="text" id="nama" placeholder="Nama kamu" autocomplete="name" required>
+            </label>
+            <label>Email
+                <input type="email" id="email" placeholder="nama@email.com" autocomplete="email" required>
+            </label>
+            <label>Password
+                <input type="password" id="password" placeholder="Minimal 8 karakter" autocomplete="new-password"
+                    minlength="8" required>
+            </label>
+            <button type="submit" class="btn" id="tombol">Daftar dan mulai tes</button>
+        </form>
+
+        <p class="ganti"><span id="tanya">Sudah punya akun?</span> <button type="button" id="ganti">Masuk</button></p>
+        <p id="pesan"></p>
+    </main>
+
+    <main class="card lebar" id="bagian-tes" hidden>
+        <h1>Kenalan dulu, yuk</h1>
+        <p>Pilih yang paling cocok sama kamu.</p>
+
+        <form id="form-tes">
+            <div id="daftar-soal"></div>
+            <div class="navigasi">
+                <button type="button" class="btn btn-kembali" id="kembali">Kembali</button>
+                <button type="button" class="btn" id="lanjut">Lanjut →</button>
+                <button type="submit" class="btn" id="hasil">Lihat hasilku →</button>
+            </div>
+            <p id="pesan-tes"></p>
+        </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
