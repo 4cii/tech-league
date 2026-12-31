@@ -17,97 +17,170 @@
 </head>
 
 <body>
+    <!-- header -->
     <header>
-        <a href="index.html" class="logo"><img src="assets/logo.png" alt="">KarierLens</a>
+        <div class="logo">
+            <img class="logo-icon" src="assets/logo.png" alt="logo">
+            <a href="">Karier<span class="teks-kuning">Lens</span></a>
+        </div>
+
         <nav class="navbar">
-            <a href="#tentang">Tentang kami</a>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang Kami</a>
             <a href="#fitur">Fitur</a>
             <a href="#faq">FAQ</a>
         </nav>
-        <a href="auth.html" class="btn">Masuk / Daftar</a>
+
+        <button class="btn">Mulai sekarang</button>
     </header>
 
+    <!-- main -->
     <main>
         <section class="beranda" id="beranda">
-            <div>
-                <h1>Cari kerja lebih yakin, tanpa was-was.</h1>
-                <p>Lowongan untuk siswa SMK, mahasiswa, dan lulusan baru di Indonesia.</p>
-                <form class="cari" action="loker.html">
-                    <i class="ri-search-line"></i>
-                    <input type="search" name="q" placeholder="Posisi, misalnya UI designer" aria-label="Cari posisi">
-                    <button class="btn">Cari loker</button>
-                </form>
-                <a class="link-terang" href="auth.html">Belum tahu cocoknya kerja apa? Ikut tes minat bakat</a>
+            <div class="hero-text">
+                <h1>Cari kerja lebih yakin, <span>tanpa was-was.</span></h1>
+                <p>Temukan loker yang cocok, cek tanda penipuan, dan ceritakan kendala kariermu ke AI. Semua di satu
+                    tempat.</p>
+                <div class="hero-btn">
+                    <a href="auth.html" class="btn">Mulai tes minat bakat</a>
+                    <a href="auth.html" class="btn btn-outline">Scan lowongan</a>
+                </div>
             </div>
 
-            <figure class="periksa">
-                <figcaption>Contoh hasil scan</figcaption>
-                <h2>Admin Online, gaji Rp9 juta</h2>
-                <p>“Tanpa pengalaman. <mark>Transfer biaya seragam Rp250.000</mark> lalu kirim berkas ke
-                    <mark>rekrutmen.pt@gmail.com</mark>.”</p>
-                <ul>
-                    <li><i class="ri-close-circle-fill"></i> Meminta uang dari pelamar</li>
-                    <li><i class="ri-error-warning-fill"></i> Memakai email gratisan</li>
-                </ul>
-                <strong>Risiko tinggi. Jangan transfer apa pun.</strong>
-            </figure>
+            <div class="hero-card">
+                <div class="hasil">
+                    <small>Hasil tes minat bakat</small>
+                    <h3>Kamu cocok jadi Front-end Developer</h3>
+                </div>
+                <div class="job"><b>F</b>
+                    <div>
+                        <h4>Front-end Developer</h4><small>Contoh lowongan</small>
+                    </div>
+                </div>
+                <div class="job"><b>J</b>
+                    <div>
+                        <h4>Junior Web Developer</h4><small>Contoh lowongan</small>
+                    </div>
+                </div>
+                <div class="job"><b>U</b>
+                    <div>
+                        <h4>UI Engineer</h4><small>Contoh lowongan</small>
+                    </div>
+                </div>
+                <div class="alert">
+                    <strong><i class="ri-alert-fill"></i> Risiko tinggi</strong>
+                    <small>Loker ini minta biaya daftar</small>
+                </div>
+            </div>
         </section>
 
         <section class="fitur" id="fitur">
-            <h2>Yang bisa kamu lakukan di sini</h2>
-            <div class="baris">
-                <i class="ri-briefcase-4-line"></i>
-                <h3>Temukan loker yang nyambung</h3>
-                <p>Rekomendasi disusun dari hasil tes minat, tujuan, dan lokasimu.</p>
-                <a href="loker.html">Lihat loker</a>
+            <h2>Satu tempat buat urusan kariermu</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="preview">
+                        <p>Front-end Developer <em class="kuning">Paling cocok</em></p>
+                        <p>UI/UX Designer <em class="biru">Cocok</em></p>
+                    </div>
+                    <h3>Loker yang nyambung</h3>
+                    <p>Rekomendasi sesuai hasil tes minat bakatmu.</p>
+                    <a href="#">Lihat loker <i class="ri-arrow-right-line"></i></a>
+                </article>
+                <article class="card">
+                    <div class="preview">
+                        <p>Biaya pendaftaran <em class="merah">Bahaya</em></p>
+                        <p>Email gratisan <em class="kuning">Waspada</em></p>
+                    </div>
+                    <h3>Scan scam</h3>
+                    <p>Cek tanda bahaya sebelum kamu melamar.</p>
+                    <a href="#">Coba scan <i class="ri-arrow-right-line"></i></a>
+                </article>
+                <article class="card">
+                    <div class="preview">
+                        <span class="chat user">Gaji yang wajar berapa ya?</span>
+                        <span class="chat">Siapkan kisaran, yuk kita hitung.</span>
+                    </div>
+                    <h3>Tanya AI karier</h3>
+                    <p>Ceritakan kendala CV, interview, atau gaji.</p>
+                    <a href="#">Mulai cerita <i class="ri-arrow-right-line"></i></a>
+                </article>
             </div>
-            <div class="baris">
-                <i class="ri-shield-check-line"></i>
-                <h3>Scan sebelum melamar</h3>
-                <p>Tanda bahaya ditunjukkan satu per satu beserta alasannya.</p>
-                <a href="scan.html">Scan lowongan</a>
-            </div>
-            <div class="baris">
-                <i class="ri-chat-3-line"></i>
-                <h3>Ceritakan kendalamu</h3>
-                <p>Tanya AI soal CV, interview, atau gaji pertama.</p>
-                <a href="keluhan.html">Mulai cerita</a>
+        </section>
+
+        <section class="tentang" id="tentang">
+            <div class="tentang-box">
+                <div>
+                    <small>Tentang Kami</small>
+                    <h2>Biar langkah pertama kariermu nggak salah arah</h2>
+                    <p>Cari kerja pertama sering bikin bingung: loker banyak, tapi belum tentu cocok dan aman.
+                        KarierLens dibuat untuk siswa SMK, mahasiswa, dan lulusan baru yang butuh arahan yang jelas.</p>
+                </div>
+                <ul>
+                    <li>
+                        <h4>Relevan</h4>
+                        <p>Rekomendasi berangkat dari minat dan tujuanmu.</p>
+                    </li>
+                    <li>
+                        <h4>Waspada</h4>
+                        <p>Tanda penipuan dijelaskan, bukan cuma diberi label.</p>
+                    </li>
+                    <li>
+                        <h4>Ditemani</h4>
+                        <p>Kendala karier bisa diceritakan ke AI kapan saja.</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
         <section class="langkah">
-            <h2>Mulai dalam 3 langkah</h2>
-            <ol>
-                <li><h3>Daftar dan tes singkat</h3><p>Isi minat, tujuan, dan lokasi kerja yang kamu mau.</p></li>
-                <li><h3>Pilih loker</h3><p>Baca alasan kenapa sebuah posisi cocok buatmu.</p></li>
-                <li><h3>Scan, baru lamar</h3><p>Periksa dulu sebelum mengirim data pribadi.</p></li>
+            <h2>Cuma 3 langkah</h2>
+            <p class="sub">Dari daftar sampai siap melamar.</p>
+            <ol class="grid">
+                <li><b>01</b>
+                    <h3>Daftar dan tes singkat</h3>
+                    <p>Buat akun, lalu ceritakan status, minat, tujuan, dan lokasimu.</p>
+                </li>
+                <li><b>02</b>
+                    <h3>Pilih loker yang cocok</h3>
+                    <p>Lihat rekomendasi beserta alasan kenapa cocok buatmu.</p>
+                </li>
+                <li><b>03</b>
+                    <h3>Scan dulu, baru lamar</h3>
+                    <p>Cek tanda bahaya sebelum kirim data pribadi.</p>
+                </li>
             </ol>
         </section>
 
-        <section class="tentang" id="tentang">
-            <h2>Tentang kami</h2>
-            <div>
-                <p class="besar">Cari kerja pertama sering membingungkan: lokernya banyak, tapi belum tentu cocok dan aman.</p>
-                <p>KarierLens dibuat untuk memberi arahan yang jelas. Rekomendasi berangkat dari minatmu, tanda penipuan dijelaskan, dan kendala karier bisa kamu ceritakan kapan saja.</p>
-            </div>
-        </section>
-
         <section class="faq" id="faq">
-            <h2>Pertanyaan umum</h2>
             <div>
-                <details open><summary>Siapa yang bisa pakai KarierLens?</summary><p>Siswa SMK yang akan magang, mahasiswa, dan lulusan baru.</p></details>
-                <details><summary>Apakah hasil scan pasti akurat?</summary><p>Tidak selalu. Tetap cek ulang perusahaannya.</p></details>
-                <details><summary>Bisa ulang tes minat bakat?</summary><p>Bisa, kalau minat atau tujuanmu berubah.</p></details>
-                <details><summary>Kalau belum punya CV?</summary><p>Kamu tetap bisa ikut tes dan melihat rekomendasi loker.</p></details>
-                <details><summary>Keluhanku dijawab siapa?</summary><p>Dijawab oleh AI KarierLens.</p></details>
+                <h2>Masih penasaran?</h2>
+                <p>Pertanyaan yang sering muncul sebelum daftar.</p>
+                <a href="auth.html" class="btn">Mulai tes</a>
+            </div>
+            <div>
+                <details open>
+                    <summary>Siapa yang bisa pakai KarierLens?</summary>
+                    <p>Siswa SMK yang akan magang, mahasiswa, dan lulusan baru.</p>
+                </details>
+                <details>
+                    <summary>Apakah hasil scan pasti akurat?</summary>
+                    <p>Tidak selalu. Tetap cek ulang perusahaannya.</p>
+                </details>
+                <details>
+                    <summary>Bisa ulang tes minat bakat?</summary>
+                    <p>Bisa, kalau minat atau tujuanmu berubah.</p>
+                </details>
+                <details>
+                    <summary>Kalau belum punya CV?</summary>
+                    <p>Kamu tetap bisa ikut tes dan melihat rekomendasi loker.</p>
+                </details>
+                <details>
+                    <summary>Keluhanku dijawab siapa?</summary>
+                    <p>Dijawab oleh AI KarierLens.</p>
+                </details>
             </div>
         </section>
     </main>
-
-    <footer>
-        <div><b>KarierLens</b><p>Hasil scan adalah bantuan awal, bukan jaminan. Lowongan resmi tidak memungut biaya dari pelamar.</p></div>
-        <nav><a href="loker.html">Loker</a><a href="scan.html">Scan</a><a href="keluhan.html">Keluhan</a></nav>
-    </footer>
 </body>
 
 </html>
